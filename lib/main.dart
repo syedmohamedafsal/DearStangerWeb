@@ -33,7 +33,18 @@ class DearStrangerWebsite extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const LandingPage(),
+      initialRoute: '/',
+      routes: {
+        '/': (_) => const LandingPage(),
+        '/privacy-policy': (_) => const LegalPage(
+              title: 'Privacy Policy',
+              body: _LandingPageState.privacyPolicyText,
+            ),
+        '/terms-and-conditions': (_) => const LegalPage(
+              title: 'Terms & Conditions',
+              body: _LandingPageState.termsText,
+            ),
+      },
     );
   }
 }
@@ -108,256 +119,15 @@ class _LandingPageState extends State<LandingPage> with TickerProviderStateMixin
     }
   }
 
-  void _showLegalDialog(BuildContext context, String title, String body) {
-    final isPrivacy = title.toLowerCase().contains('privacy');
-    final sections = _parseLegalSections(body);
-
-    showDialog(
-      context: context,
-      builder: (ctx) => Dialog(
-        backgroundColor: WebColors.paperCream,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: WebColors.paperBorder, width: 1.2),
-        ),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 680, maxHeight: 680),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Vintage Header Strip
-              Container(
-                padding: const EdgeInsets.fromLTRB(24, 20, 16, 18),
-                decoration: const BoxDecoration(
-                  color: WebColors.warmBeige,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(19)),
-                  border: Border(
-                    bottom: BorderSide(color: WebColors.paperBorder, width: 1),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: WebColors.paperCream,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: WebColors.paperBorder),
-                      ),
-                      child: Icon(
-                        isPrivacy
-                            ? Icons.privacy_tip_outlined
-                            : Icons.gavel_rounded,
-                        color: WebColors.diaryBrown,
-                        size: 22,
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            title,
-                            style: const TextStyle(
-                              fontFamily: 'PlayfairDisplay',
-                              fontSize: 24,
-                              fontWeight: FontWeight.w700,
-                              color: WebColors.inkBrown,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          const Text(
-                            'Effective Date: November 12, 2026 • Dear Stranger',
-                            style: TextStyle(
-                              fontFamily: 'Lora',
-                              fontSize: 12.5,
-                              color: WebColors.softTaupe,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    IconButton(
-                      onPressed: () => Navigator.pop(ctx),
-                      icon: const Icon(
-                        Icons.close_rounded,
-                        color: WebColors.inkBrown,
-                      ),
-                      tooltip: 'Close',
-                    ),
-                  ],
-                ),
-              ),
-
-              // Scrollable Structured Sections
-              Flexible(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Developer & Contact Pills
-                      Wrap(
-                        spacing: 10,
-                        runSpacing: 8,
-                        children: [
-                          _legalMetaPill(
-                            Icons.person_outline_rounded,
-                            'Developer: Syed Mohamed Afsal N',
-                          ),
-                          _legalMetaPill(
-                            Icons.mail_outline_rounded,
-                            'afsalsyedmohamed@gmail.com',
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
-                      for (final sec in sections) ...[
-                        Container(
-                          width: double.infinity,
-                          margin: const EdgeInsets.only(bottom: 14),
-                          padding: const EdgeInsets.all(18),
-                          decoration: BoxDecoration(
-                            color: WebColors.polaroidFrame,
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: WebColors.paperBorder),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                sec.$1,
-                                style: const TextStyle(
-                                  fontFamily: 'PlayfairDisplay',
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w700,
-                                  color: WebColors.diaryBrown,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                sec.$2,
-                                style: const TextStyle(
-                                  fontFamily: 'Lora',
-                                  fontSize: 14.5,
-                                  height: 1.65,
-                                  color: WebColors.inkBrown,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
-
-              // Bottom Footer Bar
-              Container(
-                padding: const EdgeInsets.fromLTRB(24, 12, 24, 14),
-                decoration: const BoxDecoration(
-                  color: WebColors.warmBeige,
-                  borderRadius:
-                      BorderRadius.vertical(bottom: Radius.circular(19)),
-                  border: Border(
-                    top: BorderSide(color: WebColors.paperBorder, width: 1),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.verified_user_outlined,
-                      size: 16,
-                      color: WebColors.softTaupe,
-                    ),
-                    const SizedBox(width: 6),
-                    const Expanded(
-                      child: Text(
-                        '100% Offline • Zero Cloud Tracking',
-                        style: TextStyle(
-                          fontFamily: 'Lora',
-                          fontSize: 12.5,
-                          color: WebColors.softTaupe,
-                        ),
-                      ),
-                    ),
-                    ElevatedButton(
-                      onPressed: () => Navigator.pop(ctx),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: WebColors.diaryBrown,
-                        foregroundColor: WebColors.paperCream,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 22,
-                          vertical: 12,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                      child: const Text(
-                        'Close',
-                        style: TextStyle(
-                          fontFamily: 'Lora',
-                          fontWeight: FontWeight.w700,
-                          fontSize: 14,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+  void _openPrivacyPage(BuildContext context) {
+    Navigator.pushNamed(context, '/privacy-policy');
   }
 
-  Widget _legalMetaPill(IconData icon, String label) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: WebColors.warmBeige.withValues(alpha: 0.7),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: WebColors.paperBorder),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 14, color: WebColors.diaryBrown),
-          const SizedBox(width: 6),
-          Text(
-            label,
-            style: const TextStyle(
-              fontFamily: 'Lora',
-              fontSize: 12.5,
-              fontWeight: FontWeight.w700,
-              color: WebColors.inkBrown,
-            ),
-          ),
-        ],
-      ),
-    );
+  void _openTermsPage(BuildContext context) {
+    Navigator.pushNamed(context, '/terms-and-conditions');
   }
 
-  List<(String, String)> _parseLegalSections(String raw) {
-    final blocks = raw.split('\n\n');
-    final result = <(String, String)>[];
-    for (final block in blocks) {
-      final lines = block.trim().split('\n');
-      if (lines.isEmpty) continue;
-      if (lines.first.startsWith('Effective Date:')) continue;
-      if (lines.length >= 2) {
-        result.add((lines.first, lines.sublist(1).join('\n')));
-      }
-    }
-    return result;
-  }
-
-  static const String _privacyPolicyText =
+  static const String privacyPolicyText =
       'Effective Date: November 12, 2026\n'
       'Developer: Syed Mohamed Afsal N\n'
       'Contact: afsalsyedmohamed@gmail.com\n\n'
@@ -373,7 +143,7 @@ class _LandingPageState extends State<LandingPage> with TickerProviderStateMixin
       '4. Data Deletion\n'
       'You can delete individual entries or clear all memories anytime inside the app, or uninstall the app to remove all local data.';
 
-  static const String _termsText =
+  static const String termsText =
       'Effective Date: November 12, 2026\n'
       'Developer: Syed Mohamed Afsal N\n'
       'Contact: afsalsyedmohamed@gmail.com\n\n'
@@ -1289,22 +1059,14 @@ class _LandingPageState extends State<LandingPage> with TickerProviderStateMixin
                     title: 'Privacy Policy',
                     summary:
                         'Zero cloud servers, zero ads, and zero tracking. All diary entries, signatures, and Polaroid photos stay 100% locally on your device. Nearby QR transfers use end-to-end encryption.',
-                    onReadMore: () => _showLegalDialog(
-                      context,
-                      'Privacy Policy',
-                      _privacyPolicyText,
-                    ),
+                    onReadMore: () => _openPrivacyPage(context),
                   ),
                   _buildLegalCard(
                     icon: Icons.gavel_rounded,
                     title: 'Terms & Conditions',
                     summary:
                         'Dear Stranger is a private personal slam book. You own 100% of your memories and photos. Because data is stored offline on your device, please back up important keepsakes before uninstalling.',
-                    onReadMore: () => _showLegalDialog(
-                      context,
-                      'Terms & Conditions',
-                      _termsText,
-                    ),
+                    onReadMore: () => _openTermsPage(context),
                   ),
                 ],
               ),
@@ -1431,11 +1193,7 @@ class _LandingPageState extends State<LandingPage> with TickerProviderStateMixin
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   InkWell(
-                    onTap: () => _showLegalDialog(
-                      context,
-                      'Privacy Policy',
-                      _privacyPolicyText,
-                    ),
+                    onTap: () => _openPrivacyPage(context),
                     child: const Text(
                       'Privacy Policy',
                       style: TextStyle(
@@ -1447,11 +1205,7 @@ class _LandingPageState extends State<LandingPage> with TickerProviderStateMixin
                     ),
                   ),
                   InkWell(
-                    onTap: () => _showLegalDialog(
-                      context,
-                      'Terms & Conditions',
-                      _termsText,
-                    ),
+                    onTap: () => _openTermsPage(context),
                     child: const Text(
                       'Terms & Conditions',
                       style: TextStyle(
@@ -1836,4 +1590,258 @@ class _VintageBackgroundPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class LegalPage extends StatelessWidget {
+  final String title;
+  final String body;
+
+  const LegalPage({
+    super.key,
+    required this.title,
+    required this.body,
+  });
+
+  List<(String, String)> _parseSections(String raw) {
+    final blocks = raw.split('\n\n');
+    final result = <(String, String)>[];
+    for (final block in blocks) {
+      final lines = block.trim().split('\n');
+      if (lines.isEmpty) continue;
+      if (lines.first.startsWith('Effective Date:')) continue;
+      if (lines.length >= 2) {
+        result.add((lines.first, lines.sublist(1).join('\n')));
+      }
+    }
+    return result;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final isMobile = width < 820;
+    final isPrivacy = title.toLowerCase().contains('privacy');
+    final sections = _parseSections(body);
+
+    return Scaffold(
+      backgroundColor: WebColors.paperCream,
+      body: CustomPaint(
+        painter: _VintageBackgroundPainter(),
+        child: Column(
+          children: [
+            Container(
+              decoration: const BoxDecoration(
+                color: WebColors.paperCream,
+                border: Border(
+                  bottom: BorderSide(color: WebColors.paperBorder, width: 1),
+                ),
+              ),
+              padding: EdgeInsets.symmetric(
+                horizontal: isMobile ? 20 : 56,
+                vertical: 14,
+              ),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1180),
+                  child: Row(
+                    children: [
+                      TextButton.icon(
+                        onPressed: () {
+                          if (Navigator.canPop(context)) {
+                            Navigator.pop(context);
+                          } else {
+                            Navigator.pushReplacementNamed(context, '/');
+                          }
+                        },
+                        icon: const Icon(
+                          Icons.arrow_back_rounded,
+                          color: WebColors.diaryBrown,
+                        ),
+                        label: const Text(
+                          'Back to Home',
+                          style: TextStyle(
+                            fontFamily: 'Lora',
+                            fontWeight: FontWeight.w700,
+                            color: WebColors.diaryBrown,
+                          ),
+                        ),
+                      ),
+                      const Spacer(),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.asset(
+                          'assets/images/app_store_icon_1024x1024.png',
+                          width: 30,
+                          height: 30,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      const Text(
+                        'Dear Stranger',
+                        style: TextStyle(
+                          fontFamily: 'PlayfairDisplay',
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          color: WebColors.inkBrown,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(
+                  horizontal: isMobile ? 20 : 48,
+                  vertical: 42,
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 820),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: WebColors.warmBeige,
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(color: WebColors.paperBorder),
+                              ),
+                              child: Icon(
+                                isPrivacy
+                                    ? Icons.privacy_tip_outlined
+                                    : Icons.gavel_rounded,
+                                color: WebColors.diaryBrown,
+                                size: 28,
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    title,
+                                    style: TextStyle(
+                                      fontFamily: 'PlayfairDisplay',
+                                      fontSize: isMobile ? 30 : 40,
+                                      fontWeight: FontWeight.w700,
+                                      color: WebColors.inkBrown,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  const Text(
+                                    'Effective Date: November 12, 2026 • Dear Stranger',
+                                    style: TextStyle(
+                                      fontFamily: 'Lora',
+                                      fontSize: 14,
+                                      color: WebColors.softTaupe,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 24),
+                        Wrap(
+                          spacing: 10,
+                          runSpacing: 8,
+                          children: [
+                            _metaChip(
+                              Icons.person_outline_rounded,
+                              'Developer: Syed Mohamed Afsal N',
+                            ),
+                            _metaChip(
+                              Icons.mail_outline_rounded,
+                              'afsalsyedmohamed@gmail.com',
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 28),
+                        for (final sec in sections)
+                          Container(
+                            width: double.infinity,
+                            margin: const EdgeInsets.only(bottom: 16),
+                            padding: const EdgeInsets.all(22),
+                            decoration: BoxDecoration(
+                              color: WebColors.polaroidFrame,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: WebColors.paperBorder),
+                              boxShadow: const [
+                                BoxShadow(
+                                  color: Color(0x0D493629),
+                                  blurRadius: 16,
+                                  offset: Offset(0, 6),
+                                ),
+                              ],
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  sec.$1,
+                                  style: const TextStyle(
+                                    fontFamily: 'PlayfairDisplay',
+                                    fontSize: 19,
+                                    fontWeight: FontWeight.w700,
+                                    color: WebColors.diaryBrown,
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                Text(
+                                  sec.$2,
+                                  style: const TextStyle(
+                                    fontFamily: 'Lora',
+                                    fontSize: 15,
+                                    height: 1.7,
+                                    color: WebColors.inkBrown,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _metaChip(IconData icon, String label) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: WebColors.warmBeige.withValues(alpha: 0.7),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: WebColors.paperBorder),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: WebColors.diaryBrown),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: const TextStyle(
+              fontFamily: 'Lora',
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: WebColors.inkBrown,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
