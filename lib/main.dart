@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 void main() {
   runApp(const DearStrangerWebsite());
@@ -117,6 +118,14 @@ class _LandingPageState extends State<LandingPage> with TickerProviderStateMixin
         curve: Curves.easeInOutCubic,
       );
     }
+  }
+
+  static final Uri _playStoreUri = Uri.parse(
+    'https://play.google.com/store/apps/details?id=com.syedafsal.dearstranger',
+  );
+
+  Future<void> _openPlayStore() async {
+    await launchUrl(_playStoreUri, mode: LaunchMode.externalApplication);
   }
 
   void _openPrivacyPage(BuildContext context) {
@@ -481,7 +490,7 @@ class _LandingPageState extends State<LandingPage> with TickerProviderStateMixin
                 _navLink('Privacy & Terms', () => _scrollTo(_legalKey)),
                 const SizedBox(width: 24),
                 ElevatedButton(
-                  onPressed: () => _showStoreDialog(context, 'Google Play'),
+                  onPressed: _openPlayStore,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: WebColors.diaryBrown,
                     foregroundColor: WebColors.paperCream,
@@ -650,9 +659,9 @@ class _LandingPageState extends State<LandingPage> with TickerProviderStateMixin
           alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
           children: [
             ElevatedButton.icon(
-              onPressed: () => _showStoreDialog(context, 'Google Play'),
+              onPressed: _openPlayStore,
               icon: const Icon(Icons.android_rounded, size: 20),
-              label: const Text('Google Play (Closed Test)'),
+              label: const Text('Get it on Google Play'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: WebColors.diaryBrown,
                 foregroundColor: WebColors.paperCream,
